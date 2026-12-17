@@ -60,3 +60,5 @@ yarn.lock
 venv/
 
 blogserver/source/_posts
+# written on the server every 5s
+/live/

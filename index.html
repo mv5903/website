@@ -73,6 +73,14 @@
     .copy .cta .ghost { border: 1px solid #3f3f46; color: var(--ink); background: rgba(0,0,0,.5); }
 
     .copy .updated { margin: 14px 0 0; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+    .live { display: flex; align-items: center; gap: 8px; margin: 8px 0 0 !important;
+      font-size: 13.5px !important; font-weight: 600; color: var(--ink) !important; font-variant-numeric: tabular-nums; }
+    .live[hidden] { display: none; }
+    .live i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+    .live.tick i { animation: tick .9s ease-out; }
+    .live.off { color: #ffb454 !important; } .live.off i { background: #ffb454; }
+    .copy .live.host { margin-top: 16px !important; font-size: clamp(13px, 3.6vw, 15px) !important; white-space: nowrap; }
+    @keyframes tick { from { box-shadow: 0 0 0 0 rgba(74,222,128,.8); } to { box-shadow: 0 0 0 12px rgba(74,222,128,0); } }
     .ico { width: 34px; height: 34px; object-fit: contain; font-size: 28px; line-height: 34px; text-align: center; }
     #tip .ico { display: block; margin-bottom: 8px; }
 

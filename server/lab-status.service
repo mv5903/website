@@ -1,0 +1,19 @@
+[Unit]
+Description=Live homelab stats for mattvandenberg.com (static JSON every 5s)
+After=pve-cluster.service pvestatd.service
+
+[Service]
+ExecStart=/usr/local/bin/lab-status.py /mnt/vmstorage/Server/mattvandenberg.com/live/status.json
+Restart=always
+RestartSec=5
+Nice=10
+MemoryMax=64M
+NoNewPrivileges=true
+PrivateNetwork=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/mnt/vmstorage/Server/mattvandenberg.com/live
+
+[Install]
+WantedBy=multi-user.target
