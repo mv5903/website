@@ -330,12 +330,13 @@ const SLEEPERS = [
 SLEEPERS.forEach((slp, k) => FLEET.splice(3 + k * 4, 0, slp));
 
 /* ------------------------------------------------------- logos and signs -- */
+const VER = new URL(import.meta.url).search;   // deploy version, so logos never go stale
 const isEmoji = (icon) => !/^[a-z0-9-]+$/.test(icon);
 const iconHTML = (icon) => !icon ? '' : isEmoji(icon)
-  ? `<span class="ico">${icon}</span>` : `<img class="ico" src="icons/${icon}.webp" alt="" />`;
+  ? `<span class="ico">${icon}</span>` : `<img class="ico" src="icons/${icon}.webp${VER}" alt="" />`;
 const iconCache = {};
 function withIcon(icon, draw) {
-  const img = iconCache[icon] ||= Object.assign(new Image(), { src: `icons/${icon}.webp` });
+  const img = iconCache[icon] ||= Object.assign(new Image(), { src: `icons/${icon}.webp${VER}` });
   if (img.complete && img.naturalWidth) draw(img);
   else img.addEventListener('load', () => draw(img), { once: true });
 }
