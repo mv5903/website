@@ -1,5 +1,5 @@
 #!/bin/bash
-# Architecture A: continuous forward take. Legs render SEQUENTIALLY —
+# Architecture A: continuous forward take. Legs render SEQUENTIALLY,
 # each leg's --start-image is the previous leg's ACTUAL last frame.
 # No --end-image ever. 3 attempts per leg (NSFW/503 re-rolls).
 # Usage: ./run_legs.sh            -> render all legs in order (skips ones already done)

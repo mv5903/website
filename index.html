@@ -6,9 +6,11 @@
   <title>Matthew Vandenberg</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%234ade80%22/></svg>">
   <meta name="description" content="Software engineer at ServiceNow, homelabber, and maker. Scroll to fly through my world." />
+  <meta name="updated" content="DEPLOY_DATE" />
+  <meta name="theme-color" content="#000000" />
   <style>
     :root {
-      --bg: #111111; --ink: #f4f4f5; --soft: #a1a1aa; --acc: #4ade80;
+      --bg: #000000; --ink: #f4f4f5; --soft: #a1a1aa; --acc: #4ade80;
       color-scheme: dark;
     }
     * { box-sizing: border-box; }
@@ -19,6 +21,8 @@
       -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
       overflow-x: hidden;
     }
+    /* inset+100% tracks the dynamic viewport through iOS URL-bar collapse; a
+       fixed vh/lvh length leaves a gap at the bottom in one bar state or the other */
     #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
     #spacer { position: relative; width: 100%; pointer-events: none; }
 
@@ -45,11 +49,11 @@
     .copy h2 {
       margin: 0 0 12px; font-size: clamp(30px, 5vw, 54px); line-height: 1.06;
       font-weight: 800; letter-spacing: -0.02em;
-      text-shadow: 0 2px 24px rgba(17,17,17,.9), 0 0 60px rgba(17,17,17,.7);
+      text-shadow: 0 2px 24px rgba(0,0,0,.9), 0 0 60px rgba(0,0,0,.7);
     }
     .copy .body {
       margin: 0; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.55; color: var(--soft);
-      text-shadow: 0 1px 16px rgba(17,17,17,.95);
+      text-shadow: 0 1px 16px rgba(0,0,0,.95);
     }
     .copy .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .copy .tags span {
@@ -66,7 +70,46 @@
     }
     .copy .cta a:hover { transform: translateY(-2px); }
     .copy .cta .solid { background: var(--acc); color: #052e16; box-shadow: 0 4px 30px rgba(74,222,128,.35); }
-    .copy .cta .ghost { border: 1px solid #3f3f46; color: var(--ink); background: rgba(17,17,17,.5); }
+    .copy .cta .ghost { border: 1px solid #3f3f46; color: var(--ink); background: rgba(0,0,0,.5); }
+
+    .copy .updated { margin: 14px 0 0; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+    .ico { width: 34px; height: 34px; object-fit: contain; font-size: 28px; line-height: 34px; text-align: center; }
+    #tip .ico { display: block; margin-bottom: 8px; }
+
+    /* touch: card that introduces whatever the camera is passing */
+    #spot {
+      position: fixed; z-index: 6; pointer-events: none;
+      top: calc(max(18px, env(safe-area-inset-top)) + 32px); left: 16px; right: 16px;
+      display: flex; gap: 14px; align-items: center; min-height: 76px;
+      padding: 12px 16px; border-radius: 16px; background: rgba(0,0,0,.82);
+      border: 1px solid color-mix(in srgb, var(--acc) 60%, transparent);
+      opacity: 0; transform: translateY(-8px); transition: opacity .2s, transform .2s;
+    }
+    #spot.show { opacity: 1; transform: none; }
+    #spot .ico { flex: none; width: 44px; height: 44px; font-size: 34px; line-height: 44px; }
+    #spot b { font-size: 16px; }
+    #spot p { margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: #d4d4d8; }
+    #hint { white-space: nowrap; }
+    #overlay:not(.stack)::before {   /* keeps copy readable over the lights */
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 75% 85% at 0% 100%, rgba(0,0,0,.85), rgba(0,0,0,.55) 45%, transparent 75%);
+    }
+    #hint .touch { display: none; }
+    @media (hover: none) and (pointer: coarse) {
+      #gl { touch-action: pan-y; }
+      #hint .touch { display: inline; } #hint .fine { display: none; }
+    }
+    @media (max-width: 860px) {
+      /* quiet the scene behind the copy; off in the finale, the badges are there */
+      #overlay:not(.stack)::before {
+        content: ""; position: absolute; inset: 45% 0 0; transition: opacity .4s;
+        background: linear-gradient(to top, #000 0%, rgba(0,0,0,.88) 35%, rgba(0,0,0,.5) 68%, transparent);
+      }
+      body[data-sec="finale"] #overlay::before { opacity: 0; }
+      .copy { right: 44px; max-width: none; bottom: calc(34px + env(safe-area-inset-bottom)); }
+      body[data-sec="hero"] .copy { bottom: calc(84px + env(safe-area-inset-bottom)); }
+      .copy .body { font-size: 16px; color: #d4d4d8; }
+    }
 
     /* route rail */
     #rail {
@@ -93,7 +136,7 @@
     #tip {
       position: fixed; top: 0; left: 0; z-index: 7; pointer-events: none;
       max-width: 300px; padding: 12px 16px; border-radius: 12px;
-      background: rgba(17, 17, 17, .88); border: 1px solid #3f3f46;
+      background: rgba(0, 0, 0, .88); border: 1px solid #3f3f46;
       backdrop-filter: blur(8px); opacity: 0; transition: opacity .18s;
       box-shadow: 0 8px 40px rgba(0,0,0,.5);
     }
@@ -123,24 +166,77 @@
       transform: none !important; margin-bottom: 12vh; max-width: 640px;
     }
     @media (prefers-reduced-motion: reduce) { #hint { animation: none; } }
+
+    /* boot loader: shown until world.js paints its first frame. Pure CSS and
+       transform/opacity-only animation so it keeps moving on the compositor
+       while the main thread is blocked building the scene + compiling shaders */
+    #loader {
+      position: fixed; inset: 0; z-index: 20; background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+      transition: opacity .6s ease, visibility 0s linear .6s;
+    }
+    body.ready #loader { opacity: 0; visibility: hidden; pointer-events: none; }
+    #loader .orbit { position: relative; width: 64px; height: 64px; }
+    #loader .orbit::before {            /* the ring */
+      content: ""; position: absolute; inset: 0; border-radius: 50%;
+      border: 1px solid #3f3f46;
+    }
+    #loader .beacon {
+      position: absolute; inset: 0; margin: auto; width: 12px; height: 12px; border-radius: 50%;
+      background: var(--acc); box-shadow: 0 0 18px rgba(74,222,128,.8), 0 0 42px rgba(74,222,128,.35);
+      animation: beacon 1.6s ease-in-out infinite;
+    }
+    #loader .sat { position: absolute; inset: 0; animation: orbit 1.2s linear infinite; }
+    #loader .sat::after {               /* satellite riding the ring */
+      content: ""; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px;
+      margin-left: -4px; border-radius: 50%; background: var(--acc);
+      box-shadow: 0 0 12px rgba(74,222,128,.9);
+    }
+    #loader p {
+      margin: 0; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft);
+    }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes beacon { 0%,100% { transform: scale(.8); opacity: .7; } 50% { transform: scale(1.1); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      #loader .sat { animation-duration: 3s; }
+      #loader .beacon { animation: none; }
+    }
   </style>
+  <script type="importmap">
+    { "imports": { "three": "./lib/three.module.min.js" } }
+  </script>
+  <link rel="modulepreload" href="world.js?v=DEPLOY_STAMP" />
+  <link rel="modulepreload" href="lib/three.module.min.js" />
+  <link rel="modulepreload" href="lib/three.core.min.js" />
 </head>
 <body>
+  <!-- first in body so even an early partial paint shows it -->
+  <div id="loader" role="status" aria-label="Loading">
+    <div class="orbit"><span class="beacon"></span><span class="sat"></span></div>
+    <p>powering up the lab</p>
+  </div>
   <canvas id="gl"></canvas>
   <div id="spacer"></div>
 
   <a id="brand" href="#top">matthew<i>vandenberg</i></a>
   <div id="overlay"></div>
   <div id="tip" role="tooltip"></div>
+  <div id="spot" aria-hidden="true"></div>
   <nav id="rail" aria-label="Sections"></nav>
   <div id="hint" aria-hidden="true">
-    <span>scroll to fly in</span>
+    <span class="fine">scroll to fly in, hover to explore</span><span class="touch">scroll to fly, drag to look</span>
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M19 9l-7 7-7-7"/></svg>
   </div>
 
-  <script type="importmap">
-    { "imports": { "three": "./lib/three.module.min.js" } }
+  <script>
+    // world.js builds the whole scene synchronously; as a plain module script it
+    // runs before the browser's first paint, so the loader would never show.
+    // Import it after the loader has painted instead (modulepreload above keeps
+    // the download itself starting immediately).
+    const reveal = () => document.body.classList.add('ready');
+    requestAnimationFrame(() => setTimeout(() =>
+      import('./world.js?v=DEPLOY_STAMP').catch((e) => { reveal(); console.error(e); })));
+    setTimeout(reveal, 15000); // never trap the page behind the loader
   </script>
-  <script type="module" src="world.js"></script>
 </body>
 </html>
