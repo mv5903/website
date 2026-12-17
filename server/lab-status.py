@@ -42,7 +42,8 @@ def host_ticks():
 def meminfo():
     m = {k: int(v.split()[0]) for k, v in
          (l.split(":") for l in read("/proc/meminfo").splitlines() if ":" in l)}
-    return (m["MemTotal"] - m["MemAvailable"]) / 1048576, m["MemTotal"] / 1048576
+    total = -(-m["MemTotal"] // 4194304) * 4    # installed size; the kernel keeps some for itself
+    return (m["MemTotal"] - m["MemAvailable"]) / 1048576, total
 
 
 def snapshot(prev, prev_t, prev_host):
@@ -67,7 +68,7 @@ def snapshot(prev, prev_t, prev_host):
     busy = 100 * (1 - (host[1] - prev_host[1]) / max(1, host[0] - prev_host[0]))
     used, total = meminfo()
     data = {"t": int(time.time()),
-            "host": {"cpu": round(busy, 1), "mem": round(used, 1), "max": round(total),
+            "host": {"cpu": round(busy, 1), "mem": round(used, 1), "max": total,
                      "up": sum(v[0] for v in g.values())},
             "g": g}
     return data, cpu, now, host
