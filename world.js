@@ -5,7 +5,7 @@
    district → workshop → ServiceNow atrium → Rutgers quad → rooftop finale.
    Desktop explores with the cursor (hover cards, torch, parallax, bloom);
    touch gets a guided tour (the spotlight card names whatever you are passing,
-   drag sideways to look around). Only the product logos in icons/ are loaded.
+   drag sideways to look around). Only the product logos in logos/ are loaded.
    ========================================================================== */
 import * as THREE from 'three';
 import { EffectComposer } from './lib/postprocessing/EffectComposer.js';
@@ -298,7 +298,7 @@ function room(zmin, zmax, build, margin = 60) {
   return g;
 }
 
-/* The fleet: [name, logo in icons/ or an emoji, description, running].
+/* The fleet: [name, logo in logos/ or an emoji, description, running].
    Every entry is a real Proxmox guest and gets a cabinet; the hall holds 22. */
 const FLEET = [
   ['Home Assistant', 'home-assistant', 'VM: runs the whole smart home, lights to locks.', 1],
@@ -333,10 +333,10 @@ SLEEPERS.forEach((slp, k) => FLEET.splice(3 + k * 4, 0, slp));
 const VER = new URL(import.meta.url).search;   // deploy version, so logos never go stale
 const isEmoji = (icon) => !/^[a-z0-9-]+$/.test(icon);
 const iconHTML = (icon) => !icon ? '' : isEmoji(icon)
-  ? `<span class="ico">${icon}</span>` : `<img class="ico" src="icons/${icon}.webp${VER}" alt="" />`;
+  ? `<span class="ico">${icon}</span>` : `<img class="ico" src="logos/${icon}.webp${VER}" alt="" />`;
 const iconCache = {};
 function withIcon(icon, draw) {
-  const img = iconCache[icon] ||= Object.assign(new Image(), { src: `icons/${icon}.webp${VER}` });
+  const img = iconCache[icon] ||= Object.assign(new Image(), { src: `logos/${icon}.webp${VER}` });
   if (img.complete && img.naturalWidth) draw(img);
   else img.addEventListener('load', () => draw(img), { once: true });
 }

@@ -10,6 +10,6 @@ git push
 STAMP=$(git log -1 --format=%h)          # cache-busting version
 DATE=$(git log -1 --format=%cs)          # shown as "Updated" on the first screen
 put() { ssh "$HOST" "mkdir -p \"\$(dirname '$ROOT/$1')\" && cat > '$ROOT/$1'"; }
-for f in icons/*.webp world.js; do put "$f" < "$f"; done
+for f in logos/*.webp world.js; do put "$f" < "$f"; done
 sed "s/DEPLOY_STAMP/$STAMP/g; s/DEPLOY_DATE/$DATE/g" index.html | put index.html   # last, it switches versions
 echo "live: $STAMP ($DATE)"
